@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tokas Diet Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #181818;
+      --border: #2a1a1a;
+      --accent: #e02020;
+      --accent-dim: #a81515;
+      --accent-glow: rgba(224,32,32,0.10);
+      --text: #e8e0e0;
+      --text-muted: #7a6666;
+      --white: #f7f0f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hero {
+      padding: 80px 24px 60px;
+      max-width: 760px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 12vw, 120px);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    .protein-banner {
+      background: var(--accent-glow);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 24px 32px;
+      margin: 48px auto;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .protein-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .protein-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .protein-desc {
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .meals {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .meal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .meal-card:hover { background: var(--surface2); }
+    .meal-card:first-child { border-radius: 2px 2px 0 0; }
+    .meal-card:last-child { border-radius: 0 0 2px 2px; }
+
+    .meal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+
+    .meal-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .meal-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .protein-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+    .protein-pill .grams {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .protein-pill .unit {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+    }
+
+    .items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .items li {
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .items li::before {
+      content: '—';
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .meal-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      padding-left: 24px;
+      border-left: 2px solid var(--border);
+    }
+
+    .alert-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--accent-dim);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-note::before { content: '⚠'; font-size: 13px; }
+
+    .protein-track {
+      margin-top: 18px;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .protein-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 520px) {
+      .hero { padding: 48px 20px 40px; }
+      .meals { padding: 0 16px 60px; }
+      .protein-banner { flex-direction: column; align-items: flex-start; margin: 32px 16px; }
+      .meal-card { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-tag">Personalised Nutrition Protocol</div>
+    <h1>TOKAS<br/><span>DIET</span><br/>PLAN</h1>
+    <p class="hero-sub">A structured daily eating protocol built for muscle gain, high performance training, and smart recovery.</p>
+  </div>
+
+  <div class="protein-banner">
+    <div class="protein-number">140+</div>
+    <div>
+      <div class="protein-label">Daily Protein Target</div>
+      <div class="protein-desc">Grams of protein spread across 6 key meals — from morning wake-up to dinner 2 hours before sleep.</div>
+    </div>
+  </div>
+
+  <div class="meals" id="meals"></div>
+
+  <footer>Tokas Diet Plan &nbsp;·&nbsp; Updated 2025</footer>
+
+  <script>
+    const meals = [
+      {
+        name: "Morning",
+        time: "First thing",
+        protein: 5,
+        items: [
+          "1 tbsp Chia Seeds (overnight soaked)",
+          "10 Almonds",
+          "2 Walnuts"
+        ],
+        note: "Healthy fats, omega-3s and fibre to wake up your metabolism"
+      },
+      {
+        name: "Breakfast",
+        time: "~7–8 AM",
+        protein: 28,
+        items: [
+          "200 ml Milk",
+          "1 Cup Oats",
+          "1 Banana",
+          "1 tbsp Peanut Butter",
+          "1 Cup High Protein Oats"
+        ],
+        note: "Slow-digesting carbs + quality protein for sustained morning fuel"
+      },
+      {
+        name: "Lunch",
+        time: "~1–2 PM",
+        protein: 30,
+        items: [
+          "3 Roti",
+          "1 Bowl Dal / 150g Paneer / 100g Chicken",
+          "1 Salad",
+          "1 Glass Buttermilk or Dahi (avoid with chicken)"
+        ],
+        note: "Balanced macros — fibre, protein, probiotics and complex carbs",
+        alert: "Avoid buttermilk / dahi when eating chicken"
+      },
+      {
+        name: "Pre-Workout",
+        time: "At least 1 hr before",
+        protein: 15,
+        items: [
+          "2 Sandwiches with Peanut Butter",
+          "OR  Aloo Dahi 100g",
+          "OR  Low Fat Paneer 100g"
+        ],
+        note: "Fast-digesting carbs + protein to prime your body for peak output"
+      },
+      {
+        name: "Post-Workout",
+        time: "Immediately after",
+        protein: 25,
+        items: [
+          "Protein Shake OR Mass Gainer with Creatine"
+        ],
+        note: "The anabolic window — critical for muscle repair and growth"
+      },
+      {
+        name: "Dinner",
+        time: "2 hrs before sleep",
+        protein: 35,
+        items: [
+          "150g Chicken Breast",
+          "OR  4–5 Boiled Eggs",
+          "OR  150g Low Fat Paneer / Tofu"
+        ],
+        note: "Highest protein meal of the day — fuels overnight muscle synthesis",
+        alert: "Have dinner at least 2 hours before sleeping"
+      }
+    ];
+
+    const maxProtein = Math.max(...meals.map(m => m.protein));
+    const container = document.getElementById('meals');
+
+    meals.forEach(meal => {
+      const card = document.createElement('div');
+      card.className = 'meal-card';
+      const fillPct = Math.round((meal.protein / maxProtein) * 100);
+
+      card.innerHTML = `
+        <div class="meal-header">
+          <div>
+            <div class="meal-time">${meal.time}</div>
+            <div class="meal-name">${meal.name}</div>
+          </div>
+          <div class="protein-pill">
+            <div class="grams">~${meal.protein}G</div>
+            <div class="unit">Protein</div>
+          </div>
+        </div>
+        <ul class="items">
+          ${meal.items.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+        ${meal.alert ? `<div class="alert-note">${meal.alert}</div>` : ''}
+        <div class="meal-note">${meal.note}</div>
+        <div class="protein-track">
+          <div class="protein-fill" data-fill="${fillPct}" style="width:0%"></div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fill = entry.target.querySelector('.protein-fill');
+          if (fill) fill.style.width = fill.dataset.fill + '%';
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.meal-card').forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
